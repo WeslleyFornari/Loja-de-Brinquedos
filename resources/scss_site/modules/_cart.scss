@@ -1,0 +1,179 @@
+.item-cart{
+    position: relative;
+    .thumb-product{
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border: 1px solid $cinza-borda-texarea;
+        border-radius: 50%;
+
+    }
+    h4{
+        font-weight: bold;
+        font-size: 1.2em;
+    }
+    .btnExcluir{
+        position: absolute;
+        right: 0;
+        top: 0;
+        padding: 5px;
+        border-radius: 50%;
+       
+        font-size: 1.1em;
+        display: block;
+    }
+   
+    small{
+        font-weight: bold;
+        font-size: 0.75em;
+    }
+}
+
+#cart{
+    .card {
+        border-radius: 15px;
+    }
+    .valor{
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        &:before{
+            content: "R$ ";
+            font-size: 0.75em;
+            margin-right: 5px;
+        }
+
+        font-size: 1.1em;
+    }
+    .btn{
+        border-radius: 15px;
+        font-size: 16px;
+    }
+    .btn-primary{
+        background: $vermelho;
+        border: none;
+        &.btn-lg{
+            padding: 15px 0;
+        }
+    }
+    .card-header{
+        background: none;
+        padding: 20px 25px;
+        border-bottom: none;
+        &~.card-body{
+            border-top: var(--bs-card-border-width) solid var(--bs-card-border-color);
+        }
+        h5{
+            margin: 0;
+            font-size: 14px;
+        }
+    }
+    label{
+        font-size: 0.9em;
+    }
+    .card-body{
+        padding: 35px 25px;
+    }
+    .horarios-express{
+        background: #F8F8F8;
+        border: 1px solid #DFDFDF;
+        border-radius: 4px;
+        padding: 20px;
+        
+        margin: 15px 0 ;
+    }
+    .forma-pagamento{
+        font-size: 1.2em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        i{
+            font-size: 1.3em;
+        }
+        &.pix{
+            i{
+                color: #32BAAB;
+               
+            }
+        }
+    }
+    .icon-pagamento{
+        background: #02719E;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 1;
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        left: calc(50% - 50px);
+        top: -50px;
+
+        i{
+            font-size: 66px;
+        }
+        color: #fff;
+    }
+    .btn-success {
+        background: #029E4D !important;
+    }
+    .qrcode{
+        margin: 50px;
+        padding: 15px;
+        border-radius: 4px;
+        border: $badge-border-radius;
+        display: inline-block;
+        border: 1px solid #a5a5a5;
+    box-shadow: 0 0 20px 0px #e5e5e5;
+    }
+}
+
+
+.botao_economico {
+    background-color: transparent;
+    border: none;
+    position: relative;
+    &:hover::before {
+        content: "Entrega no período das 9h às 18h.";
+        position: absolute;
+        bottom: 30px;
+        left: 0;
+        width: 200px;
+        height: auto;
+        background-color: #fff;
+        border-radius: 5px;
+        z-index: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    
+    }
+}
+
+
+.botao_expresso {
+    background-color: transparent;
+    border: none;
+    position: relative;
+
+    &:hover::before {
+        content: "Entrega a cada 2 horas. Ex: 09h às 11h, 11h às 13h, 13h às 15h, 15h às 17h.";
+        position: absolute;
+        bottom: 30px;
+        left: 0;
+        width: 200px;
+        height: auto;
+        background-color: #fff;
+        border-radius: 5px;
+        z-index: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    
+    }
+}
+

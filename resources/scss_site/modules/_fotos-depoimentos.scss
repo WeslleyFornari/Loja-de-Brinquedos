@@ -1,0 +1,89 @@
+#fotos-depoimentos{
+    h2{
+        @include mq(tablet,'max'){
+            margin-top: 20px;
+        }
+    }
+    .galeria{
+        width: 100%;
+        margin:  0 auto;
+        padding: 0 10px;
+        .slick-list{
+            @include mq(tablet,'min'){
+                padding: 50px 0;
+            }
+        }
+       
+        .item{
+            img{
+                width: 200px;
+                height: 200px;
+                object-fit: cover;
+                &:hover{
+                    transform: scale(1.2);
+                    transform: rotate(5deg);
+                    transition: 0.2s all linear;
+                    border: 2px solid $vermelho;
+                }
+            }
+        }
+
+        
+    }
+    .depoimentos{
+        padding: 0px;
+        width: 100%;
+        margin:  0 auto;
+        .star{
+            position: relative;
+            color: darken($cinza-claro,20%);
+         
+            &::before{
+               
+               font-family: "Font Awesome 6 Free";
+               content: "\f005";
+            }
+            &.active{
+                color: $amarelo;
+                &::before{
+                   
+                    font-weight: 900;
+                 }
+            }
+        }
+        .item{
+            text-align: center;
+            margin: 0 20px;
+            img{
+                display: inline-block;
+                border-radius: 50%;
+                margin: 10px 0;
+                width: 100px;
+                height: 100px;
+                object-fit: cover;
+            }
+        }
+        .text{
+            font-size: 0.9em;
+            font-style: italic;
+            margin: 10px 0;
+        }
+    }
+    .slick-arrow{
+        position: absolute;
+        background: none;
+        border: 0;
+        top: 50%;
+        z-index: 10;
+        font-size: 1.3em;
+        padding: 15px;
+        &.slick-prev-custom{
+            left: -35px;
+          
+        }
+        &.slick-next-custom{
+            right: -35px;
+           
+        }
+    }
+}

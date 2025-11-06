@@ -1,0 +1,115 @@
+#data-aluguel {
+    width: 100%;
+    height: auto;
+    background-color: #F2F2F2;
+    // padding: 20px;
+    // padding-top: 50px;
+    border-radius: 8px;
+    padding: 20px;
+
+    .texto-color{
+        color: $vermelho;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    p{
+        color: #565858;
+        font-size: 14px;
+    }
+
+    span {
+        font-weight: 800;
+        font-size: 24px;
+        
+    }
+
+    small {
+        font-weight: 400;
+        font-size: 16px;
+        color: $cinza;
+    }
+
+    #placeholder-text::placeholder {
+        
+        font-weight: 400;
+        font-size: 18px;
+        color: $preto;
+    }
+
+    // .single-input {
+
+    //     .form-input {
+    //         font-weight: 400;
+    //         font-size: 16px;
+    //         color: $preto;
+    //         border: none;
+    //         text-align: center;
+    //         padding: 10px;
+    //     }
+    // }
+
+    .single-input {
+        position: relative;
+
+        &::before{
+            content: "\f133";
+            font-family: "Font Awesome 6 Free";
+            font-weight:400;
+            position: absolute;
+            z-index: 98;
+            color: #767676;
+            right: 10px;
+            top: 8px;
+        }
+
+        input {
+            border-radius: 8px;
+            border: none;
+            padding: 10px;
+            outline: none;
+            color: #767676;
+            font-size: 14px;
+            position: relative;
+        }
+
+        ::placeholder {
+            color: $branco;
+            padding-left: 15px;
+        }
+
+        #placeholder-text {
+            color: $branco;
+        }
+    }
+
+    .ate {
+        font-weight: 500;
+        font-size: 14px;
+        color: #252525;
+        text-align: center;
+    }
+
+    .btn-pesquisa {
+        display: flex;
+        justify-content: center;
+        background-color: $vermelho;
+        border: none;
+        border-radius:50%;
+        padding: 10px 14px;
+        width: fit-content;
+        align-items: center;
+
+        i {
+            color: $branco;
+ 
+        }
+
+        &:hover {
+           
+ 
+            transition: 300ms;
+        }
+    }
+}

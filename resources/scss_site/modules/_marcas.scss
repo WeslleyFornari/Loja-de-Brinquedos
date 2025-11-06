@@ -1,0 +1,29 @@
+#marcas{
+    padding: 10px;
+    @include mq(tablet,'min'){
+    padding: 50px;
+    }
+    h2{
+        color: #60a5fa;
+    }
+    ul{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: space-evenly;
+
+        gap: 25px;
+       
+            overflow-x: auto;
+        
+        li{
+            border-radius: 50%;
+            img{
+                width: 96px;
+                height: 96px;
+                object-fit: contain;
+                min-width: 96px;
+            }
+        }
+    }
+}

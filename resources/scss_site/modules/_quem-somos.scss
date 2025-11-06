@@ -1,0 +1,29 @@
+#quem-somos{
+    margin-top: 50px;
+    position: relative;
+    background: linear-gradient(#ecf8fe,#ffe2ec);
+    @include mq(tablet,max){
+        padding: 75px 0;
+    }
+    .wave-up{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        svg{
+            height: 50px;
+            width: 100%;
+        }
+    }
+    .wave-down{
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        svg{
+            height: 100px;
+            width: 100%;
+            
+        }
+    }
+}

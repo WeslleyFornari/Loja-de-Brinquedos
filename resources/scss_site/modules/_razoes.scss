@@ -1,0 +1,59 @@
+#razoes{
+    text-align: center;
+    h2{
+        margin-bottom: 25px;
+    }
+    ul{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        @include mq(tablet,'max'){
+            flex-wrap: wrap;
+        }
+        li{
+            display: flex;
+            flex-direction: column;
+            width: 45%;
+            @include mq(tablet,'min'){
+                width: 230px;
+            }
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+            gap: 15px;
+            border: 2px solid $azul;
+            &:hover{
+                box-shadow: 0 0 15px $azul;
+                transition: 0.2s all linear;
+                svg{
+                    transform: scale(1.2);
+                    transform: rotate(5deg);
+                    transition: 0.2s all linear;
+                }
+            }
+            &:nth-child(even) {
+                border: 2px solid $vermelho;
+                &:hover{
+                    box-shadow: 0 0 15px $vermelho;
+                    transition: 0.2s all linear;
+                }
+            }
+            .icon{
+                svg{
+                    height: 70px;
+                    width: 70px;
+                    color: $azul;
+                }
+            }
+            h4{
+                color: $vermelho;
+                font-size: 1.2em;
+            }
+            p{
+                font-size: 0.9em;
+            }
+        }
+    }
+}

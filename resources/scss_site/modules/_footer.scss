@@ -1,0 +1,87 @@
+footer{
+    background: $azul;
+    @include mq(tablet,'min'){
+    position: absolute;
+    }
+    width: 100%;
+    bottom: 0;
+    
+    color: #fff;
+    .container{
+        padding: 15px 30px 0px 30px;
+        
+    }
+    .facilitoy{
+        height: 80px;
+    }
+    a{
+        color: #fff;
+    }
+    ul.menu-footer{
+        margin: 10px 0 ;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        @include mq('tablet','max'){
+            flex-direction: column;
+            li{
+                border-right: none !important;
+                text-align: center;
+            }
+        }
+        li{
+            border-right: 1px solid #fff;
+            padding: 0 10px;
+            &:last-child{
+                border-right: 0;
+            }
+            a{
+                font-size: 0.9em;
+                
+                &:hover{
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+    img{
+        height: 100px;
+       
+    }
+    h4{
+        font-size: 1em;
+    }
+    .redes-sociais{
+       
+    }
+    .reciclo{
+      
+    }
+    .shark{ height: 100px;
+    }
+    .card{
+        color: $red;
+       
+        font-weight: 500;
+        h4{
+            font-size: 1.2em;
+        }
+        i{
+            display: inline-block;
+            margin-right: 10px;
+        }
+        div{
+            font-size: 0.95em;
+        }
+    }
+    .direitos{
+        background: $cinza_claro;
+        color: #000;
+        font-size: 0.9em;
+        text-align: center;
+      
+        p{
+            margin: 0;
+        }
+    }
+}

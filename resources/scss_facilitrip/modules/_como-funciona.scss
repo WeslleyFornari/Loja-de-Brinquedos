@@ -1,0 +1,28 @@
+#como_funciona {
+    margin-top: 3rem;
+    h1 {
+        font-weight: 600;
+        font-size: 30px;
+        color: #000;
+        text-align: center;
+        padding-top: 35px;
+        text-transform: uppercase;
+    }
+
+    p{
+        font-size: 14px;
+    }
+
+    .card-numero{
+        background-color: #02719E;
+        color: #fff;
+        font-size: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+        height: 60px;
+        width: 60px;
+    }
+}

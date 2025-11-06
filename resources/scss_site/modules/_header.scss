@@ -1,0 +1,283 @@
+header{
+    .menu-azul{
+        background-color: $azul;
+        min-height: 40px;
+        display: flex;
+        padding: 5px 0;
+        justify-content: center;
+        .container{
+            display: flex;
+         
+
+            @include mq('tablet',min){
+                justify-content: space-between;
+                align-items: center;
+            }
+            @include mq('tablet',max){
+                flex-direction: column;
+                justify-content: center;
+                font-size: 0.75em;
+                text-align: center;
+                gap: 5px;
+                font-weight: bold;
+                text-transform: uppercase;
+            }
+
+        }
+        .seja_franqueado{
+            background-color: $branco;
+            color: $vermelho;
+            padding: .5rem 1rem;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: .75rem;
+            @include mq('tablet',max){
+                width: fit-content;
+                margin: 0 auto;
+            }
+        }
+        .localizacao{
+          
+           
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            a{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 0.85em;
+                background: #fff;
+                border-radius: 20px;
+            .text{
+                background: $vermelho;
+                color: #fff;
+                display: inline-block;
+                padding: 7px 10px;
+               
+                border-radius: 20px;
+            }
+                .localizacao-atual{
+                    background: #fff;
+                    border-radius: 0 20px 20px 0;
+                    padding: 7px 13px;
+                    color: $azul;
+                   
+                }
+            }
+        }
+    }
+    .header-principal-desktop{
+        min-height: 100px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        @include mq('tablet',max){
+            	display: none;
+        }
+        img{
+            max-width: 100%;
+            height: 80px;
+        }
+
+        .pesquisa{
+            display: flex;
+            position: relative;
+            input{
+                width: 90%;
+                border: 1px solid #dee2e6;
+                border-top-left-radius: 9999px;
+                border-bottom-left-radius: 9999px;
+                padding: 10px 20px;
+            }
+            button{
+                width: 10%;
+                border: none;
+                background-color: $vermelho;
+                color: $branco;
+                border-top-right-radius: 9999px;
+                border-bottom-right-radius: 9999px;
+                text-align: center;
+                align-items: center;
+                display: flex;
+                justify-content: center;
+            }
+            .resultado-busca{
+                position: absolute;
+                top: 60px;
+                background: #ffff;
+                width: 90%;
+                z-index: 9999;
+                border: 1px solid $cinza_claro;
+                box-shadow: 1px 1px $cinza_claro;
+                display: none;
+                .close{
+                    position: absolute;
+                    right: 10px;
+                    top: 10px;
+                    z-index: 99999;
+                }
+                &.active{
+                    display: block;
+                }
+                dl{
+                    max-height: 300px;
+                    display: flex;
+                    flex-direction: column;
+                    overflow-y: auto;
+                    dd{
+                        .item{
+                        border-bottom:1px solid $cinza_claro;
+                        display: flex;
+                        gap: 10px;
+                        padding: 15px;
+                        .img{
+                            width: 60px;
+                            img{
+                                height: 60px;
+                                max-width: 60px;
+                                object-fit: contain;
+                            }
+                        }
+                        .titulo-produto{
+                            color: $vermelho;
+                            font-weight: bold;
+
+                        }
+                        .valor-produto{
+
+                        }
+                    }
+                    }
+                }
+            }
+        }
+
+        .letra{
+            font-size: 18px;
+            color: #000;
+            font-weight: 600;
+        }
+        .carrinho{
+            display: flex;
+            .icone{
+                height: 40px;
+                border-right: 2px solid #dee2e6;
+                text-align: end;
+                svg{
+                    color: #dee2e6;
+                    height: 100%;
+                    padding-right: 1rem;
+                }
+            }
+            p{
+                font-size: 16px;
+                color: #000;
+                margin-bottom: 0;
+            }
+            .vermelho{
+                color: $vermelho;
+                font-weight: 600;
+            }
+        }
+
+    }
+    .header-principal-mobile{
+        @include mq('tablet',min){
+            display: none;
+        }
+        .icone i{
+            font-size: 1.5em;
+        }
+        .pesquisa{
+            display: flex;
+            position: relative;
+            input{
+                width: 90%;
+                border: 1px solid #dee2e6;
+                border-top-left-radius: 9999px;
+                border-bottom-left-radius: 9999px;
+                padding: 10px 20px;
+            }
+            button{
+                width: 10%;
+                border: none;
+                background-color: $vermelho;
+                color: $branco;
+                border-top-right-radius: 9999px;
+                border-bottom-right-radius: 9999px;
+                text-align: center;
+                align-items: center;
+                display: flex;
+                justify-content: center;
+            }
+            .resultado-busca{
+                position: absolute;
+                top: 60px;
+                background: #ffff;
+                width: 90%;
+                z-index: 9999;
+                border: 1px solid $cinza_claro;
+                box-shadow: 1px 1px $cinza_claro;
+                display: none;
+                .close{
+                    position: absolute;
+                    right: 10px;
+                    top: 10px;
+                    z-index: 99999;
+                }
+                &.active{
+                    display: block;
+                }
+                dl{
+                    max-height: 300px;
+                    display: flex;
+                    flex-direction: column;
+                    overflow-y: auto;
+                    dd{
+                        .item{
+                        border-bottom:1px solid $cinza_claro;
+                        display: flex;
+                        gap: 10px;
+                        padding: 15px;
+                        .img{
+                            width: 60px;
+                            img{
+                                height: 60px;
+                                max-width: 60px;
+                                object-fit: contain;
+                            }
+                        }
+                        .titulo-produto{
+                            color: $vermelho;
+                            font-weight: bold;
+
+                        }
+                      
+                    }
+                    }
+                }
+            }
+        }
+
+
+        .carrinho{
+            position: relative;
+            width: fit-content;
+            float: right;
+            .balao{
+                position: absolute;
+                background: red;
+                font-size: 0.85em;
+                color: #fff;
+                width: 15px;
+                height: 15px;
+                border-radius: 50%;
+                border: 2px solid #fff;
+                right: -5px;
+                top: -6px;
+            }
+        }
+    }
+}

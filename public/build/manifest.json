@@ -1,0 +1,33 @@
+{
+  "resources/fonts/iconmoon/fonts/icomoon.eot": {
+    "file": "assets/icomoon-020fdf06.eot",
+    "src": "resources/fonts/iconmoon/fonts/icomoon.eot"
+  },
+  "resources/fonts/iconmoon/fonts/icomoon.svg": {
+    "file": "assets/icomoon-95cbcdb4.svg",
+    "src": "resources/fonts/iconmoon/fonts/icomoon.svg"
+  },
+  "resources/fonts/iconmoon/fonts/icomoon.ttf": {
+    "file": "assets/icomoon-927f62f3.ttf",
+    "src": "resources/fonts/iconmoon/fonts/icomoon.ttf"
+  },
+  "resources/fonts/iconmoon/fonts/icomoon.woff": {
+    "file": "assets/icomoon-5b4b458c.woff",
+    "src": "resources/fonts/iconmoon/fonts/icomoon.woff"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-a83ed21d.js",
+    "isEntry": true,
+    "src": "resources/js/app.js"
+  },
+  "resources/scss/app.scss": {
+    "file": "assets/app-345c819c.css",
+    "isEntry": true,
+    "src": "resources/scss/app.scss"
+  },
+  "resources/scss_site/app.scss": {
+    "file": "assets/app-f2aa2c12.css",
+    "isEntry": true,
+    "src": "resources/scss_site/app.scss"
+  }
+}

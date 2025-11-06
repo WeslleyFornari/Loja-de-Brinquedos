@@ -1,0 +1,23 @@
+.breadcrumb{
+    font-size: 0.75em;
+}
+
+#bread-crumb {
+    // background-color:$cinza-borda-texarea;
+    background-color: $azul-1;
+    font-weight: 400;
+    font-size: 22px;
+    margin-top: -24px;
+
+    @include mq("tablet-wide", max) {
+        font-size: 10px;
+    }
+
+    li {
+        color: #fff;
+
+        a {
+            color: #fff;
+        }
+    }
+}

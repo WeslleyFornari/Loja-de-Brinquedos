@@ -1,0 +1,635 @@
+@extends('layouts.site')
+
+@section('assets')
+<style>
+    #como-funciona .steps .step {
+        position: relative;
+        width: auto !important;
+    }
+    #como-funciona .steps span {
+        width: 170px;
+        position: absolute;
+        left: calc(50% - 85px);
+        text-align: center;
+        bottom: -40px;
+        height: 30px;
+    }
+    #como-funciona .steps .step .line {
+        left: 20%;
+    }
+
+    @media only screen and (max-width: 767px) {
+        .card-astro{
+            margin-top: 40px;
+        }
+        #como-funciona .steps span {
+            width: 150px;
+            position: absolute;
+            left: calc(50% - 75px);
+            text-align: center;
+            bottom: -40px;
+            height: 40px;
+        }
+    }
+</style>
+@endsection
+
+@section('content')
+<section id="banner">
+    @foreach($banners as $kB => $vB)
+    <div class="item">
+        <a href="{{$vB->url}}">
+            <img src="{{ $vB->imgDesktop->fullpatch() }}" class="imgDesktop">
+            <img src="{{ $vB->imgMObile->fullpatch() }}" class="imgMobile">
+        </a>
+    </div>
+    @endforeach
+  
+</section>
+
+<section class="bg-info-subtle">
+    <div class="container">
+        <div id="categorias">
+            @foreach($categorias as $cat)
+                <div class="item">
+                    <a
+                        href="{{ route('site.produtos.index',['categoria'=>$cat->slug]) }}">
+                        <img src="{{ $cat->imagem?->fullpatch() }}" alt="">
+                        <span>{{ $cat->nome }}</span>
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+<section id="mais-procurados">
+    <div class="container">
+    <h2>BRINQUEDOS MAIS ALUGADOS!</h2>
+    <div id="produtos" class="row">
+        @foreach ($produtosMaisAlugados as $prod)
+        <div class="col-sm-3 col-6 mb-3">
+         @include('site.produtos._card-produto')
+        </div>
+        @endforeach
+    </div>
+    </div>
+</section>
+
+<section id="como-funciona">
+    <h2>COMO FUNCIONA?</h2>
+    <div class="wave-up">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="#fff" preserveAspectRatio="none" class=" h-14 transform ">
+            <path class="elementor-shape-fill" d="M421.9,6.5c22.6-2.5,51.5,0.4,75.5,5.3c23.6,4.9,70.9,23.5,100.5,35.7c75.8,32.2,133.7,44.5,192.6,49.7 c23.6,2.1,48.7,3.5,103.4-2.5c54.7-6,106.2-25.6,106.2-25.6V0H0v30.3c0,0,72,32.6,158.4,30.5c39.2-0.7,92.8-6.7,134-22.4 c21.2-8.1,52.2-18.2,79.7-24.2C399.3,7.9,411.6,7.5,421.9,6.5z"></path>
+        </svg>
+    </div>
+    <div class="steps">
+        <div class="step tooltip-custom" title="Escolha os brinquedos que deseja em nosso site ou fale com uma de nossas consultoras">
+            <div class="position-relative card-astro">
+                <img src="{{ asset('assets/img/1.webp') }}">
+                <span class="text">
+                    Escolha os Brinquedos
+                </span>
+            </div>
+            <svg class="line" width="315.74998474121094" height="70.71455576559546" overflow="auto">
+                <path d="M 16 26 C 242.99998779296877 96, 72.74999694824217 16, 299.74998474121094 16" stroke="rgba(131, 131, 131, 0.5)" stroke-dasharray="8 4" stroke-width="4" fill="transparent" pointer-events="visibleStroke"></path>
+            </svg>
+        </div>
+
+        <div class="step tooltip-custom" title="7, 14 ou 28 dias, você é quem escolhe!">
+            <div class="position-relative card-astro">
+                <img src="{{ asset('assets/img/2.webp') }}">
+                <span class="text">
+                    Define o período de locação 
+                </span>
+            </div>
+            <svg class="line" width="315.74998474121094" height="70.71455576559546" overflow="auto">
+                <path d="M 16 26 C 242.99998779296877 96, 72.74999694824217 16, 299.74998474121094 16" stroke="rgba(131, 131, 131, 0.5)" stroke-dasharray="8 4" stroke-width="4" fill="transparent" pointer-events="visibleStroke"></path>
+            </svg>
+        </div>
+        <div class="step tooltip-custom" titl="Realize seu pagamento com segurança, de forma rápida e simples. Usamos a tecnologia do Pagar me. ">
+            <div class="position-relative card-astro">
+                <img src="{{ asset('assets/img/3.webp') }}">
+                <span class="text">
+                    Finalize a compra
+                </span>
+            </div>
+            <svg class="line" width="315.74998474121094" height="70.71455576559546" overflow="auto">
+                <path d="M 16 26 C 242.99998779296877 96, 72.74999694824217 16, 299.74998474121094 16" stroke="rgba(131, 131, 131, 0.5)" stroke-dasharray="8 4" stroke-width="4" fill="transparent" pointer-events="visibleStroke"></path>
+            </svg>
+        </div>
+        <div class="step tooltip-custom" title="Pronto, já iniciamos o processo de higienização e desinfecção, e nossa consultora entrará em contato para alinhar a entrega!">
+            <div class="position-relative card-astro">
+                <img src="{{ asset('assets/img/4.webp') }}">
+                <span class="text">
+                    Receba em casa
+                </span>
+            </div>
+            <svg class="line" width="315.74998474121094" height="70.71455576559546" overflow="auto">
+                <path d="M 16 26 C 242.99998779296877 96, 72.74999694824217 16, 299.74998474121094 16" stroke="rgba(131, 131, 131, 0.5)" stroke-dasharray="8 4" stroke-width="4" fill="transparent" pointer-events="visibleStroke"></path>
+            </svg>
+        </div>
+
+        <div class="step tooltip-custom" title="Buscamos os brinquedos em sua casa, ou trocamos por uma nova e inesquecível diversão!">
+            <div class="position-relative card-astro">
+                <img src="{{ asset('assets/img/6.webp') }}">
+                <span class="text">
+                    Devolva ou troque por outro brinquedo
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center w-100 my-5">
+        <a href="" class="btn btn-primary btn-lg"> Alugar agora!</a>
+    </div>
+
+    <div class="wave-down">
+        <svg width="100%" height="100%" id="svg" viewBox="0 0 1440 390" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" class="transition duration-300 ease-in-out delay-150">
+            <path d="M 0,400 L 0,150 C 104.84210526315792,167.43540669856458 209.68421052631584,184.87081339712918 294,169 C 378.31578947368416,153.12918660287082 442.1052631578947,103.95215311004785 536,109 C 629.8947368421053,114.04784688995215 753.8947368421054,173.3205741626794 874,201 C 994.1052631578946,228.6794258373206 1110.3157894736844,224.76555023923447 1204,211 C 1297.6842105263156,197.23444976076553 1368.842105263158,173.61722488038276 1440,150 L 1440,400 L 0,400 Z" stroke="none" stroke-width="0" fill="#fff" fill-opacity="1" class="transition-all duration-300 ease-in-out delay-150 path-0"></path>
+        </svg>
+    </div>
+</section>
+<section id="recomendados">
+    <div class="container">
+        <div class="title">
+            <h2>Recomendados para você!</h2>
+        </div>
+        <div id="produtos" class="row">
+            @foreach ($produtosRecomendados as $prod)
+            <div class="col-sm-3 col-6 mb-3">
+            @include('site.produtos._card-produto')
+            </div>
+            @endforeach
+        </div>
+    </div>
+   
+</section>
+
+<section id="todas-as-idades">
+    
+    <div class="row">
+        <div class="col text-center">
+            <h2>BRINQUEDOS PARA TODAS AS IDADES!</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div >
+            <ul>
+            @foreach($idades as $ki => $vi)
+            @if(!is_null($vi)) 
+                    <li>
+                        <a href="{{route('site.produtos.index',['idades'=>$vi])}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="up" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 absolute top-2 right-2 text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path>
+                            </svg>
+                            <span>{{$vi}}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="down" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 absolute top-2 right-2 text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    @endif
+                    @endforeach
+            </ul>
+            </div>
+        </div>
+    
+    </div>
+</section>
+<section id="razoes">
+    <div class="container-fluid">
+    <div class="row">
+        <div class="col">
+            <h2>5 RAZÕES PRA VOCÊ ALUGAR E NÃO COMPRAR!</h2>
+        </div>
+    </div>
+    <ul>
+        <li>
+            <div class="icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class=" w-16 h-16" fill="currentColor" viewBox="0 0 128 128"><title>icon21.1</title><g id="money"><path d="M72.757,115.842a2,2,0,0,1,0-4c20.266,0,36.753-14.8,36.753-32.99a2,2,0,0,1,4,0C113.51,99.248,95.229,115.842,72.757,115.842Z"></path><path d="M81.83,85.76c0,3.87-1.72,5.87-3.16,6.87a8.759,8.759,0,0,1-3.91,1.42v5.34a2,2,0,0,1-4,0V94.07a26.424,26.424,0,0,1-5.78-1.36,2,2,0,0,1,1.4-3.75,21.825,21.825,0,0,0,6.38,1.22,6.31,6.31,0,0,0,3.64-.84c.35-.25,1.43-1,1.43-3.58,0-2.99-2.17-4.01-6.02-5.54-3.62-1.45-8.13-3.24-8.13-8.61a7.41,7.41,0,0,1,2.93-6.37,9.165,9.165,0,0,1,4.15-1.56V58.31a2,2,0,1,1,4,0V63.6a26.52,26.52,0,0,1,5.27,1.04,2,2,0,0,1-1.22,3.81c-1.78-.57-7.39-1.77-9.85.02-.55.41-1.28,1.17-1.28,3.14,0,2.4,1.71,3.34,5.62,4.89C77.1,78.02,81.83,79.91,81.83,85.76Z"></path><path d="M92.34,36.57a5.356,5.356,0,0,0,.41-2.05,5.264,5.264,0,0,0-1.1-3.22l7.9-12.81a6,6,0,0,0-1.45-7.9L92.23,6.07a14.052,14.052,0,0,0-15.94-.8L71.71,8.12a10.02,10.02,0,0,1-8.88.83L57.24,6.8a5.995,5.995,0,0,0-7.91,7.29l4.93,16.74a5.319,5.319,0,0,0-1.08,5.74C35.01,43.77,23,60.43,23,78.85c0,.29,0,.58.02.87H18.55a7.05,7.05,0,0,0-7.06,7.06,6.936,6.936,0,0,0,.71,3.08,7.055,7.055,0,0,0-.72,14.02,7.022,7.022,0,0,0-.99,3.6,6.939,6.939,0,0,0,.76,3.18,6.922,6.922,0,0,0-3.7,1.95,7.064,7.064,0,0,0,5,12.05H44.54a7.011,7.011,0,0,0,5-2.07,7.169,7.169,0,0,0,1.54-2.33,53.3,53.3,0,0,0,21.68,4.58c27.43,0,49.75-20.63,49.75-45.99C122.51,60.42,110.5,43.76,92.34,36.57ZM53.16,12.96a2,2,0,0,1,2.64-2.43l5.59,2.16a14.091,14.091,0,0,0,12.44-1.18L78.4,8.67a10.059,10.059,0,0,1,11.39.57l5.87,4.52a2.005,2.005,0,0,1,.48,2.64L88.21,29.26a.57.57,0,0,0-.13-.01,3.56,3.56,0,0,0-.65-.05H57.95ZM88.75,34.52a1.323,1.323,0,0,1-.36.9,1.3,1.3,0,0,1-.96.42H58.09c-.03,0-1.126.093-1.32-1.32a1.338,1.338,0,0,1,1.32-1.32H87.43A1.345,1.345,0,0,1,88.75,34.52ZM16.38,84.61a3.081,3.081,0,0,1,2.17-.89H50.54a3.06,3.06,0,0,1,3.06,3.06,3.039,3.039,0,0,1-3.06,3.06H18.55a3.06,3.06,0,0,1-3.06-3.06A3.1,3.1,0,0,1,16.38,84.61Zm1.17,25.93a3.065,3.065,0,0,1,0-6.13H49.54a3.06,3.06,0,0,1,3.06,3.06v.01a3.06,3.06,0,0,1-3.06,3.06ZM9.49,96.9a3.06,3.06,0,0,1,3.06-3.06H44.54A3.06,3.06,0,0,1,47.6,96.9v.01a3.06,3.06,0,0,1-3.06,3.06H12.55A3.062,3.062,0,0,1,9.49,96.9ZM47.6,117.63a3.216,3.216,0,0,1-.89,2.14,3.081,3.081,0,0,1-2.17.89H12.55a3.06,3.06,0,0,1-3.06-3.06,3.039,3.039,0,0,1,3.06-3.06H44.54A3.05,3.05,0,0,1,47.6,117.63Zm25.16,3.21A49.066,49.066,0,0,1,51.41,116a7.394,7.394,0,0,0-.57-1.58,7.03,7.03,0,0,0,5.76-6.94v-.01a5.792,5.792,0,0,0-.04-.72,6.973,6.973,0,0,0-.52-2.03,5.936,5.936,0,0,0-.27-.57,7.191,7.191,0,0,0-5.16-3.65l.01-.01a7.038,7.038,0,0,0,.26-6.66h.02a7.84,7.84,0,0,0,2.44-.56,7.065,7.065,0,0,0-2.8-13.55H27.01c-.01-.29-.01-.58-.01-.87,0-17.39,11.83-33.07,29.49-39.26h.01a5.1,5.1,0,0,0,1.59.25H87.43a4.8,4.8,0,0,0,1.58-.24c17.67,6.16,29.5,21.85,29.5,39.25C118.51,102,97.99,120.84,72.76,120.84Z"></path></g></svg>
+             </div>   
+             <h4>Economia</h4>
+             <p>Seu investimento na diversão e aprendizado do seu bebê será até 90% menor do que o valor de compra.</p>
+            
+        </li>
+        <li>
+            <div class="icon">
+                <svg id="Layer_1" x="0px" y="0px" class=" w-16 h-16" fill="currentColor" viewBox="0 0 512 512"><g> <g> <path d="M271.294,242.104v-54.343c25.526,4.476,25.531,20.337,25.531,26.111h30.589c0-31.9-20.682-52.481-56.12-56.962v-21.724 h-30.589v21.724c-35.437,4.481-56.12,25.061-56.12,56.962s20.682,52.48,56.12,56.961v54.344 c-25.526-4.476-25.531-20.337-25.531-26.111h-30.589c0,31.9,20.682,52.481,56.12,56.962v21.724h30.589v-21.724 c35.437-4.481,56.12-25.061,56.12-56.962C327.414,267.165,306.731,246.586,271.294,242.104z M240.705,239.982 c-25.526-4.475-25.531-20.335-25.531-26.11c0-5.774,0.005-21.635,25.531-26.111V239.982z M271.294,325.177v-52.222 c25.526,4.476,25.531,20.337,25.531,26.111S296.82,320.701,271.294,325.177z"></path> </g></g><g> <g> <path d="M361.391,41.149H150.609c-60.355,0-109.46,49.104-109.46,109.461v51.652L21.628,182.74L0,204.371l56.444,56.444 l56.444-56.444l-21.63-21.63l-19.52,19.52V150.61c0-43.489,35.381-78.872,78.871-78.872h210.782 c43.488,0,78.871,35.381,78.871,78.872v78.379h30.589V150.61C470.851,90.253,421.747,41.149,361.391,41.149z"></path> </g></g><g> <g> <path d="M455.556,259.595l-56.443,56.443l21.63,21.629l19.52-19.52v43.244c0,43.488-35.381,78.871-78.871,78.871H150.609 c-43.488,0-78.871-35.381-78.871-78.871V291.42H41.149v69.971c0,60.356,49.104,109.46,109.46,109.46h210.782 c60.355,0,109.46-49.103,109.46-109.46v-43.245l19.521,19.52L512,316.038L455.556,259.595z"></path> </g></g></svg>
+            </div>
+            <h4>Custo-benefício
+            </h4>
+            <p>Quando você compra um brinquedo, você faz um investimento alto para algo que será temporário. Especialistas já afirmaram que crianças mudam de interesses muito rápido.</p>
+        </li>
+        <li>
+            <div class="icon"><span class="text-blue-300 text-center w-full flex justify-center"><svg class=" w-16 h-16" fill="currentColor" id="Layer_1" x="0px" y="0px" viewBox="0 0 511.998 511.998"><g> <g> <g> <path d="M256.052,52.058c-70.494,0-127.845,57.351-127.845,127.844c0,70.494,57.351,127.845,127.845,127.845 s127.845-57.351,127.845-127.845S326.546,52.058,256.052,52.058z M256.052,292.06c-61.845,0-112.159-50.314-112.159-112.159 S194.208,67.743,256.052,67.743s112.159,50.315,112.159,112.158C368.211,241.746,317.897,292.06,256.052,292.06z"></path> <polygon points="112.593,499.952 128.279,499.858 127.941,443.747 144.05,443.747 144.05,428.062 112.16,428.062 "></polygon> <rect x="296.052" y="420.062" width="16" height="15.686"></rect> <rect x="296.052" y="452.061" width="16" height="15.686"></rect> <rect x="296.052" y="484.06" width="16" height="15.686"></rect> <rect x="368.049" y="52.058" width="16" height="15.686"></rect> <rect x="184.206" y="117.275" transform="matrix(0.7071 0.7071 -0.7071 0.7071 155.1766 -94.8219)" width="15.686" height="45.258"></rect> <rect x="154.511" y="152.061" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -46.275 208.0903)" width="147.078" height="15.686"></rect> <rect x="260.207" y="166.934" transform="matrix(-0.7071 -0.7071 0.7071 -0.7071 327.5492 503.4855)" width="15.686" height="33.941"></rect> <rect x="239.474" y="204.063" transform="matrix(0.7071 -0.7071 0.7071 0.7071 -63.1313 271.3987)" width="113.135" height="15.686"></rect> <rect x="56.207" y="243.901" width="15.686" height="16"></rect> <rect x="56.207" y="267.9" width="15.686" height="16"></rect> <rect x="56.207" y="291.899" width="15.686" height="16"></rect> <polygon points="376.054,443.747 392.164,443.747 391.826,499.858 407.511,499.953 407.944,428.062 376.054,428.062 "></polygon> <path d="M487.898,375.105V44.057h-75.296c-6.139-14.108-20.207-24-36.549-24c-16.187,0-30.14,9.708-36.369,23.604 c-25.118-15.469-53.812-23.604-83.633-23.604c-30.855,0-59.689,8.797-84.145,24H112.05v15.686h38.709 c-19.785,17.359-35.263,39.511-44.598,64.627c-0.761,0.081-1.517,0.179-2.268,0.29V11.899H88.208v117.517 c-18.897,8.961-32.001,28.219-32.001,50.485c0,28.803,21.92,52.578,49.955,55.531c9.377,25.23,24.95,47.47,44.862,64.863 c-11.187,0.578-22.259,2.302-33.01,5.186c-2.813,0.754-5.646,1.599-8.418,2.511c-27.627,9.084-51.425,25.165-69.704,45.902 V59.743h40.157V44.057H24.206v330.93c-15.341,24.646-24,53.605-24,84.167L0,499.866l15.686,0.079l0.042-8.197h72.166v-63.686 H19.304c1.227-5.555,2.774-11,4.629-16.314H56.05v-15.686H30.477c2.731-5.587,5.803-10.989,9.223-16.157h0.191v-0.299 c16.62-24.971,41.044-44.621,70.586-55.303c13.071,10.449,60.006,45.376,113.731,54.382v25.063H328.21v96.159h15.686V388.062 H239.894v-8.965c5.347,0.426,10.734,0.65,16.157,0.65c52.818,0,102.471-20.35,140.073-57.326 c31.392,9.954,58.144,30.44,76.087,57.29v0.193h0.128c0.141,0.211,0.28,0.425,0.419,0.637 c-23.377,6.669-40.548,28.208-40.548,53.696c0,30.792,25.051,55.843,55.843,55.843h7.66l-0.187,10.017h16.434l0.036-40.855 l0.001-0.156C511.979,428.277,503.143,399.492,487.898,375.105z M100.925,218.48c-16.746-4.837-29.032-20.295-29.032-38.578 s12.286-33.741,29.032-38.578c-3.074,12.36-4.717,25.28-4.717,38.578S97.851,206.119,100.925,218.48z M72.208,443.746v0.001 v32.315H15.807l0.045-8.911l40.082,0.594l0.233-15.684l-40.044-0.594c0.138-2.59,0.343-5.164,0.617-7.722H72.208z M376.054,35.742c13.32,0,24.158,10.837,24.158,24.158c0,13.32-10.837,24.157-24.158,24.157s-24.158-10.837-24.158-24.157 C351.896,46.579,362.733,35.742,376.054,35.742z M248.21,363.886h-0.001c-42.444-1.765-82.304-17.843-114.027-45.925 c8.271-1.461,16.689-2.217,25.157-2.217h12.568c22.372,13.908,48.407,22.451,76.303,23.806V363.886z M111.893,179.901 c0-79.49,64.669-144.159,144.159-144.159c28.795,0,56.416,8.419,80.163,24.35c0.105,21.816,17.829,39.541,39.644,39.645 c15.931,23.746,24.352,51.368,24.352,80.163c0,79.49-64.67,144.159-144.159,144.159S111.893,259.391,111.893,179.901z M263.895,363.886v-24.335c27.895-1.354,53.931-9.898,76.303-23.806h12.67c8.552,0,16.93,0.756,25.075,2.198 C346.218,346.037,306.351,362.121,263.895,363.886z M472.213,354.069c-27.487-31.166-66.948-51.533-111.106-53.797 c19.9-17.39,35.463-39.621,44.837-64.841c28.033-2.952,49.955-26.727,49.955-55.531c0-28.783-21.891-52.545-49.897-55.523 c-3.612-9.75-8.193-19.156-13.707-28.109c13.895-6.229,23.604-20.182,23.604-36.369c0-0.052-0.004-0.105-0.004-0.157h56.319 V354.069z M411.22,141.335c16.725,4.851,28.992,20.298,28.992,38.566c0,18.283-12.286,33.741-29.033,38.578 c3.074-12.359,4.718-25.28,4.718-38.578C415.897,166.758,414.312,153.833,411.22,141.335z M496.017,474.395h-7.962 c-22.143,0-40.157-18.014-40.157-40.157c0-19.727,14.302-36.165,33.079-39.52c5.282,10.451,9.319,21.63,11.923,33.345h-20.845 v15.686h23.425c0.541,5.019,0.827,10.114,0.833,15.274L496.017,474.395z"></path> </g> </g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g></svg></span></div>
+            <h4>Espaço</h4>
+            <p>Chega de precisar arrumar espaço para brinquedos sem uso</p>
+        </li>
+        <li>
+            <div class="icon"><svg class=" w-16 h-16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g id="_13-puzzle" data-name="13-puzzle"><path d="M25,22H17.649A5.844,5.844,0,0,0,18,20,6,6,0,0,0,6,20a5.844,5.844,0,0,0,.351,2H1a1,1,0,0,0-1,1v9.027a1,1,0,0,0,1.8.6A3.962,3.962,0,0,1,5,31a4,4,0,0,1,0,8,3.962,3.962,0,0,1-3.2-1.625,1,1,0,0,0-1.8.6V47a1,1,0,0,0,1,1H25a1,1,0,0,0,1-1V23A1,1,0,0,0,25,22ZM24,46H2V40.191A5.91,5.91,0,0,0,5,41,6,6,0,0,0,5,29a5.91,5.91,0,0,0-3,.809V24H8.022a1,1,0,0,0,.8-1.6A3.96,3.96,0,0,1,8,20a4,4,0,0,1,8,0,3.96,3.96,0,0,1-.82,2.4,1,1,0,0,0,.8,1.6H24Z"></path><path d="M18,45h4a1,1,0,0,0,1-1V40a1,1,0,0,0-2,0v3H18a1,1,0,0,0,0,2Z"></path><path d="M47.707,29.293l-4.654-4.655a6,6,0,1,0-7.692-7.691l-4.654-4.654a1,1,0,0,0-1.414,0l-7,7a1,1,0,0,0,1.414,1.414L30,14.414l5.293,5.293A1,1,0,0,0,37,19a4,4,0,1,1,4,4,1,1,0,0,0-.707,1.707L45.586,30l-3.947,3.947a6,6,0,1,0-7.692,7.692L30,45.586l-1.293-1.293a1,1,0,0,0-1.414,1.414l2,2a1,1,0,0,0,1.414,0l6-6A1,1,0,0,0,36,40a4,4,0,1,1,4-4,1,1,0,0,0,1.707.707l6-6A1,1,0,0,0,47.707,29.293Z"></path><path d="M28.707,20.707,30,19.414l1.293,1.293a.952.952,0,0,0,1.414,0,1,1,0,0,0,0-1.414l-2-2a1,1,0,0,0-1.414,0l-2,2a1,1,0,0,0,1.414,1.414Z"></path><path d="M9,4a1,1,0,0,0,1-1V1A1,1,0,0,0,8,1V3A1,1,0,0,0,9,4Z"></path><path d="M9,6A1,1,0,0,0,8,7V9a1,1,0,0,0,2,0V7A1,1,0,0,0,9,6Z"></path><path d="M11,6h2a1,1,0,0,0,0-2H11a1,1,0,0,0,0,2Z"></path><path d="M5,6H7A1,1,0,0,0,7,4H5A1,1,0,0,0,5,6Z"></path><path d="M38,9h1v1a1,1,0,0,0,2,0V9h1a1,1,0,0,0,0-2H41V6a1,1,0,0,0-2,0V7H38a1,1,0,0,0,0,2Z"></path><path d="M18,13h1v1a1,1,0,0,0,2,0V13h1a1,1,0,0,0,0-2H21V10a1,1,0,0,0-2,0v1H18a1,1,0,0,0,0,2Z"></path></g></svg></div>
+            <h4>Praticidade</h4>
+            <p>O processo de aluguel é descomplicado, rápido e seguro. Você escolhe o brinquedo e nós entregamos e buscamos na sua casa.</p>
+        </li>
+        <li>
+            <div class="icon"><svg width="1600px" height="1500px" class=" w-16 h-16" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 326.64 306.22"> <g id="Camada_x0020_1"> <metadata id="CorelCorpID_0Corel-Layer"></metadata> <g id="_2738596092672"> <path fill="#6EC1E4" d="M183.1 114.83l34.1 -25.86c6.07,-4.42 4.38,-12.41 -3.48,-12.41 -3.26,0 -19.47,13.32 -22.24,15.4 -2.23,1.67 -19.65,15.29 -21.78,15.86 0,-11.64 1.79,-20.79 5.94,-28.51 4.12,-7.67 9.61,-13.95 16.38,-18.71 9.19,-6.46 20.2,-9.46 33.21,-9.54 9.73,-0.06 17.5,-4.94 21.02,-5.76 0,19.87 0.39,38.3 -13.86,52.48 -15.55,15.45 -26.8,17.05 -49.29,17.05zm-102.72 -95.05c3.32,0.77 10.65,5.32 19.77,5.75 13.34,0.62 22.72,1.29 34.47,9.55 16.2,11.39 22.32,27.71 22.32,47.22 -5.29,-1.42 -39.33,-31.26 -44.02,-31.26 -7.89,0 -9.33,8.11 -3.85,12.14l34.47 26.13c-12.46,0 -20.31,0 -29.54,-3.63 -15.37,-6.05 -27.2,-18.49 -31.58,-34.76 -2.53,-9.38 -2.04,-19.49 -2.04,-31.14zm-12.76 -14.04l0 35.09c0,30.98 30.27,61.24 61.25,61.24l28.07 0 0 45.3c0,7.71 12.76,7.71 12.76,0l0 -19.78c28.16,0 48.4,2.96 70.33,-18.98 23.09,-23.09 18.98,-46.65 18.98,-77.35 0,-5.01 -6.63,-8.35 -11.65,-3.36 -1.42,1.41 -2.58,2.34 -4.2,3.46 -3.05,2.11 -6.4,3.89 -10.29,5.01 -15.9,4.58 -34.3,-2.93 -59.52,23.43 -1.41,1.47 -2.05,2.92 -3.65,4l0 -51.68c0.01,-8.66 0.23,-12.12 -7.02,-12.12 -7.3,0 -5.74,8.71 -5.74,15.95 0,7.44 0,14.88 0,22.33 -1.5,-1.01 -2.06,-2.27 -3.34,-3.68 -1.31,-1.42 -2.45,-2.42 -3.84,-3.82 -21.06,-21.25 -42.29,-16.19 -55.49,-19.79 -14.74,-4.02 -13.21,-10.99 -20.9,-10.99 -3.16,0 -5.75,2.59 -5.75,5.74z"></path> <path fill="#6EC1E4" d="M25.52 163.96c0,15.94 6.27,18.71 19.62,32.05l17.86 17.87c1.77,1.78 4.13,4.94 7.18,4.94 3.01,0 6.38,-2.81 6.38,-7.02 0,-4.79 -15.71,-18.57 -19.62,-22.48 -6.72,-6.72 -18.66,-16.3 -18.66,-23.45 0,-6.19 4.99,-11.28 10.67,-12.35 12.88,-2.43 16.41,16.03 40.15,27.88 10.6,5.3 21.9,8.15 35.14,10.79 11.68,2.34 19.94,12.2 19.94,26.63l0 74.64 -54.87 0 0 -32.53c0,-4.98 -7.32,-7.17 -11.27,-9.15 -4.75,-2.37 -9.03,-4.52 -13.61,-6.8 -20.52,-10.26 -33.4,-16.47 -44.23,-38.07 -4.7,-9.38 -7.44,-20.2 -7.44,-34.02l0 -82.3c0,-18.52 25.52,-18.52 25.52,0l0 51.68c0,1.57 -0.56,1.47 -1.51,2.31 -5.92,5.21 -11.25,10.04 -11.25,19.38zm-25.52 -76.56l0 92.51c0,16.39 7.26,32.81 15.68,44.92 12.07,17.36 28.58,24.73 47.05,33.97 3.35,1.67 10.74,5.87 13.83,6.59l-0.04 34.49c0.16,3.68 2.12,6.34 5.78,6.34l68.9 0c3.15,0 5.74,-2.59 5.74,-5.74l0 -86.12c0,-17.23 -14.23,-32.05 -31.08,-35.27 -32.09,-6.14 -36.41,-10.69 -57.43,-31.89 -4.68,-4.72 -9.67,-6.85 -17.39,-6.85l0 -52.95c0,-11.77 -11.84,-23.6 -23.61,-23.6l-3.83 0c-11.76,0 -23.6,11.83 -23.6,23.6z"></path> <path fill="#6EC1E4" d="M275.6 87.4l0 52.95c-23.3,0 -20.71,23.17 -56.22,34.38 -13.11,4.14 -24.18,3.66 -33.84,10.81 -7.6,5.64 -15.84,15.86 -15.84,28.82l0 86.12c0,3.15 2.59,5.74 5.74,5.74l68.9 0c7.52,0 5.74,-9.67 5.74,-17.22 0,-7.87 0,-15.74 0,-23.61 3.66,-0.85 13.92,-6.67 18.08,-8.71 11.9,-5.85 4.97,-13.62 0.42,-13.62 -4.9,0 -19.79,8.68 -25.52,11.48 -2.67,1.31 -5.74,2.42 -5.74,6.39l0 32.53 -54.86 0 0 -74.64c0,-16.13 8.81,-24.66 22.69,-27.07 46.52,-8.06 54.09,-30.55 64.06,-36.73 6.94,-4.3 18.08,-0.48 19.01,10.37 0.47,5.48 -3.02,8.44 -5.76,11.17l-25.2 25.2c-3.14,3.14 -7.18,5.68 -7.18,10.68 0,3.27 3.36,6.38 6.38,6.38 3,0 5.15,-2.9 6.86,-4.62l29.99 -29.99c6.79,-6.73 7.81,-10.76 7.81,-20.25 0,-8.52 -5.14,-14.52 -10.88,-19.11 -0.97,-0.77 -1.88,-0.86 -1.88,-2.58l0 -51.68c0,-18.52 25.52,-18.52 25.52,0l0 82.3c0,26.32 -9.57,34.79 -9.57,40.19 0,4.94 4.75,5.74 8.29,5.74 6.91,0 14.04,-28.83 14.04,-38.91l0 -92.51c0,-11.77 -11.84,-23.6 -23.61,-23.6l-3.82 0c-11.77,0 -23.61,11.83 -23.61,23.6z"></path> <path fill="#6EC1E4" d="M286.45 234.13c0,9.54 12.76,9.54 12.76,0 0,-7.7 -12.76,-7.7 -12.76,0z"></path> </g> </g> </svg></div>
+            <h4>Consumo consciente</h4>
+            <p>Alugar brinquedos reduz a compra excessiva, estimula a economia circular e respeita o nosso planeta.</p>
+        </li>
+    </ul>
+    </div>
+</section>
+<section id="quem-somos">
+    <div class="wave-up">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="#fff" preserveAspectRatio="none" class=" h-14 transform ">
+            <path class="elementor-shape-fill" d="M421.9,6.5c22.6-2.5,51.5,0.4,75.5,5.3c23.6,4.9,70.9,23.5,100.5,35.7c75.8,32.2,133.7,44.5,192.6,49.7 c23.6,2.1,48.7,3.5,103.4-2.5c54.7-6,106.2-25.6,106.2-25.6V0H0v30.3c0,0,72,32.6,158.4,30.5c39.2-0.7,92.8-6.7,134-22.4 c21.2-8.1,52.2-18.2,79.7-24.2C399.3,7.9,411.6,7.5,421.9,6.5z"></path>
+        </svg>
+    </div>
+    <div class="container p-sm-5">
+        <div class="row text-center">
+            <div class="col">
+                <h2>QUEM SOMOS</h2>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-12 col-sm-6">
+                <img src="{{asset('assets/img/sobre-png.webp')}}" alt="">
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                    <p>Queremos transformar e facilitar a vida das mães, fazendo com que o brincar seja a estrela para o melhor desenvolvimento de quem mais amamos.</p>
+                    <p >Nosso maior compromisso é com a segurança e o aprendizado dos pequenos, de maneira acessível e sustentável, economizando até 90%, com mais variedade e ocupando menos espaço.</p>
+                    <p>Oferecemos as melhores experiências com aluguel de brinquedos para mamães, papais e crianças desde 2020.</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wave-down">
+        <svg width="100%" height="100%" id="svg" viewBox="0 0 1440 390" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" class="transition duration-300 ease-in-out delay-150">
+            <path d="M 0,400 L 0,150 C 104.84210526315792,167.43540669856458 209.68421052631584,184.87081339712918 294,169 C 378.31578947368416,153.12918660287082 442.1052631578947,103.95215311004785 536,109 C 629.8947368421053,114.04784688995215 753.8947368421054,173.3205741626794 874,201 C 994.1052631578946,228.6794258373206 1110.3157894736844,224.76555023923447 1204,211 C 1297.6842105263156,197.23444976076553 1368.842105263158,173.61722488038276 1440,150 L 1440,400 L 0,400 Z" stroke="none" stroke-width="0" fill="#fff" fill-opacity="1" class="transition-all duration-300 ease-in-out delay-150 path-0"></path>
+        </svg>
+    </div>
+</section>
+<section id="marcas">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col text-center">
+                <h2>AS MELHORES MARCAS ESTÃO NA FACILITOY!</h2>
+            </div>
+        </div>
+        <ul>
+            @foreach($marcas as $key => $val)
+                <li>
+                    <a href="{{route('site.produtos.index',['marca'=>$val->nome])}}">
+                        <img src="{{ $val->imagem?->fullpatch() }}" alt="">
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+<hr>
+@if($duvidasFrequentes->count() > 0)
+<section class="p-sm-5" id="duvidas-frquentes">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col">
+                <h2>DÚVIDAS FREQUENTES</h2>
+            </div>
+        </div>
+        <div class="row mt-sm-5">
+            <div class="col">
+            <div class="accordion" id="accordionExample">
+                   @foreach($duvidasFrequentes as $k=> $duv)
+                    <div class="accordion-item mt-2">
+                        <h2 class="accordion-header w-100 m-0 p-0 " id="">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse_{{$duv->id}}" aria-expanded="false">
+                            {{$duv->pergunta}}
+                        </button>
+                        </h2>
+                        <div id="collapse_{{$duv->id}}" class="accordion-collapse collapse"  data-bs-parent="#accordionExample">
+                        <div class="accordion-body mb-2">
+                            {!!$duv->resposta!!}
+                        </div>
+                        </div>
+                    </div>
+                  @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+<section id="fotos-depoimentos">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <h2>NOSSOS ASTROLOVERS</h2>
+            </div>
+        </div>
+        <div class="row mb-5">
+            <div class="col">
+                <div class="galeria">
+                    @foreach($astrolovers as $k => $v)
+                        @if($v != '.' && $v != "..")
+                        <div class="item">
+                            <img src="{{ asset('uploads/astrolovers/'.$v) }}" alt="">
+                        </div>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+        </div>
+       
+        @if($depoimentos->count() > 0)
+        <hr>
+        <div class="row mt-sm-5">
+            <div class="col text-center">
+                <h2>CONFIRA A OPINIÃO DE QUEM ALUGA</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="depoimentos">
+                @foreach($depoimentos as $k => $dep)
+                    <div class="item">
+                        <img src="{{ $dep->imagem?->fullpatch() }}" alt="">
+                        
+                        <div class="text">
+                            {!!$dep->texto!!}
+                           
+                        </div>
+                    </div>
+@endforeach
+
+                </div>
+            </div>
+        </div>
+        @endif
+    </div>
+</section>
+
+<div class="modal" tabindex="-1" role="dialog" id="pop-up">
+    <div class="modal-dialog" role="document" style="max-width: 600px;">
+        <div class="modal-content">
+            <div class="modal-body position-relative">
+                @if($bannerPop_up && $bannerPop_up->status == 'ativo')
+                <a href="{{$bannerPop_up->url}}" @if($bannerPop_up->new_window == 'sim') target="_blank" @endif>
+                    <img src="{{ asset('uploads/' . $bannerPop_up?->imagem01->file) }}" alt="" style="width: 100%; height: 100%">
+                </a>
+                @endif
+
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="position: absolute; top:0; right: 10px; border: none; background: transparent; font-size: 25px">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@endsection
+
+@section('scripts')
+@include('layouts._scriptLocalizaocao')
+<script src="https://cdn.jsdelivr.net/gh/StephanWagner/jBox@v1.3.3/dist/jBox.all.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/StephanWagner/jBox@v1.3.3/dist/jBox.all.min.css" rel="stylesheet">
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        function isTouchDevice() {
+            return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        }
+
+        if (!isTouchDevice()) {
+            new jBox('Tooltip', {
+                attach: '.tooltip-custom',
+                width: 300,
+                reposition:true,
+            });
+        }
+
+
+       
+        $('#banner').slick({
+            prevArrow: '<button type="button" class="slick-prev-custom"><i class="fa-solid fa-chevron-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next-custom"><i class="fa-solid fa-chevron-right"></i></button>',
+            autoplay:true,
+            arrows:true,
+        });
+        $('#mais-procurados .lista').slick({
+            slidesToShow: 6,
+            slidesToScroll: 1,
+            swipeToSlide: true,
+            prevArrow: '<button type="button" class="slick-prev"><i class="fa-solid fa-chevron-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next"><i class="fa-solid fa-chevron-right"></i></button>',
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 5,
+                    }
+                },
+                {
+                    breakpoint: 1000,
+                    settings: {
+                        slidesToShow: 4,
+                    }
+                },
+                {
+                    breakpoint: 850,
+                    settings: {
+                        slidesToShow: 3,
+                    }
+                },
+                {
+                    breakpoint: 600,
+                    settings: {
+                        slidesToShow: 2,
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        slidesToShow: 1,
+                    }
+                }
+            ]
+        });
+        $('#categorias').slick({
+            slidesToShow: 6,
+            slidesToScroll: 1,
+            swipeToSlide: true,
+            prevArrow: '<button type="button" class="slick-prev"><i class="icon-chevron-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next"><i class="icon-chevron-right"></i></button>',
+            variableWidth: true,
+            autoplay: true,
+            autoplaySpeed: 4000,
+
+            responsive: [
+                {
+                    breakpoint: 1200,
+                    settings: {
+                        slidesToShow: 5,
+                    }
+                },
+                {
+                    breakpoint: 1000,
+                    settings: {
+                        slidesToShow: 4,
+                    }
+                },
+                {
+                    breakpoint: 850,
+                    settings: {
+                        slidesToShow: 3,
+                    }
+                },
+                {
+                    breakpoint: 600,
+                   
+                    settings: {
+                        slidesToShow: 2,
+                     
+                    }
+                },
+                {
+                    breakpoint: 480,
+                  
+                    settings: {
+                        slidesToShow: 1,
+                      
+                      
+                    }
+                }
+            ]
+        });
+        $('.galeria').slick({
+            slidesToShow: 5,
+            slidesToScroll: 1,
+            swipeToSlide: true,
+            arrows:false,
+            prevArrow: '<button type="button" class="slick-prev-custom"><i class="fa-solid fa-chevron-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next-custom"><i class="fa-solid fa-chevron-right"></i></button>',
+            autoplay:true,
+            responsive: [
+                        {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 4,
+                            slidesToScroll: 1,
+                            arrows:false,
+                            dots: true
+                        }
+                        },
+                        {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 1
+                        }
+                        },
+                        {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1,
+                            arrows:false,
+                        }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+        });
+        $('.depoimentos').slick({
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            swipeToSlide: true,
+            prevArrow: '<button type="button" class="slick-prev-custom"><i class="fa-solid fa-chevron-left"></i></button>',
+            nextArrow: '<button type="button" class="slick-next-custom"><i class="fa-solid fa-chevron-right"></i></button>',
+          
+            autoplay:true,
+            responsive: [
+                        {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 3,
+                            infinite: true,
+                            dots: true
+                        }
+                        },
+                        {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                        },
+                        {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+        });
+    });
+
+    //     jQuery(".item").draggable({ 
+    //     cursor: "move", 
+    //     containment: "#categorias",
+    //     stop: function() {
+    //       if(jQuery(".item").position().left < 1)
+    //           jQuery(".item").css("left", "720px");
+    //     }
+    // });
+
+    function clickAndDrag(selector, scroll_speed = 3, classOnEvent = 'grabbed_elem') {
+        const slider = document.querySelector(selector);
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            isDown = true;
+            slider.classList.add(classOnEvent);
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+
+            // prevent default child behavior
+            document.body.addEventListener('click', function(event) {
+                if (slider.contains(event.target)) {
+                    event.preventDefault();
+                }
+            });
+        });
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.classList.remove(classOnEvent);
+        });
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+            slider.classList.remove(classOnEvent);
+        });
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * scroll_speed; //scroll-fast
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    }
+
+    // usage
+    //clickAndDrag('#categorias');
+</script>
+@endsection

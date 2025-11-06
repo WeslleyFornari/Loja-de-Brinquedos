@@ -1,0 +1,46 @@
+@import "variables";
+@import "modules/mixins";
+
+// Custom bootstrap variable overrides
+// @import "bootstrap_variable_overrides";
+
+// Bootstrap and its default variables
+@import "../../node_modules/bootstrap/scss/bootstrap";
+// @import '../../node_modules/animate.css/animate.css';
+
+@import "base/fonts";
+@import "base/inputs";
+@import "base/general";
+@import "base/buttons";
+
+
+// Your style
+@import "modules/header";
+@import "modules/detalhes";
+@import "modules/menu";
+@import "modules/banner";
+@import "modules/categorias";
+@import "modules/mais-procurados";
+@import "modules/como-funciona";
+@import "modules/produtos";
+@import "modules/footer";
+@import "modules/todas-as-idades";
+@import "modules/razoes";
+@import "modules/quem-somos";
+@import "modules/marcas";
+@import "modules/fotos-depoimentos";
+@import "modules/carrinhos";
+@import "modules/localizacao";
+@import "modules/data-aluguel";
+@import "modules/cart";
+@import "modules/configuracoes";
+@import "modules/criar-conta";
+@import "modules/login";
+@import "modules/resumo-pedidos";
+@import "modules/menu-conta";
+@import "modules/pop-up-franquias";
+
+
+
+
+

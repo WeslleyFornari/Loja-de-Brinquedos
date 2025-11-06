@@ -1,0 +1,50 @@
+#mais-procurados{
+    margin-top: 50px;
+    @include mq(tablet,min){
+        padding: 50px;
+    }
+    h2{
+        color: $vermelho;
+        text-align: center;
+        font-weight: 900;
+        width: 100%;
+    }
+    .lista{
+        display: flex;
+     .item{
+        padding: 25px 35px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 200px;
+        &:hover{
+            img{
+                transform: scale(1.1);
+                transition: 0.2s all linear;
+            }
+        }
+     }
+
+    }
+
+    .slick-arrow{
+        position: absolute;
+        background: none;
+        border: 0;
+        top: 50%;
+        z-index: 10;
+        font-size: 1.3em;
+        padding: 15px;
+        &.slick-prev{
+            left: -25px;
+        }
+        &.slick-next{
+            right: -25px;
+        }
+    }
+
+    .slick-list{
+        width: 100%;
+    }
+}

@@ -1,0 +1,16 @@
+#modalFranquia {
+    .modal-content{
+        background: #ffeff4;
+        .modal-body{
+            text-align: center;
+            img{
+                height: 100px;
+                margin-bottom: 15px;
+            }
+            h4{
+                font-size:1em;
+                color: red;
+            }
+        }
+    }
+}

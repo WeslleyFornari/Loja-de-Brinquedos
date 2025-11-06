@@ -1,0 +1,102 @@
+#porque-escolher {
+    background-color: $cor-1;
+    padding-bottom: 1.5rem;
+
+    .dep{
+        height: 60vh;
+
+        @include mq("phone-wide", max) {
+           height: auto;
+        }
+    }
+
+    h2{
+        font-weight: 600;
+        font-size: 25px;
+        color: #1f1f1f;
+    }
+
+    .title {
+       
+        font-weight: 400;
+        font-size: 25px;
+        color: $azul-2;
+        text-align: center;
+        padding-top: 20px;
+
+        img {
+            width: 15vh;
+            margin-top: 1rem;
+        }
+        p{
+            font-weight: 400;
+            font-size: 14px;
+            color: #3D4D58;
+        }
+    }
+    .carrinho{
+        height: 100%;
+        background: #fff;
+        display: flex;
+        justify-content: center;
+    }
+
+    ul {
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+
+            margin: 30px 0px;
+
+            .icone-lista {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: $branco;
+                background-color: $azul-2;
+                font-size: 30px;
+                width: 50px;
+                height: 50px;
+                border-radius: 10px;
+                // float: left;
+
+                &.bege {
+                    background-color: $bege;                
+                }
+            }
+
+            .frase {
+                color: $azul-2;
+
+                p{
+                    font-weight: 600;
+                    font-size: 14px;
+                    line-height: 17px;
+                    margin-bottom: 0.5rem;
+                }
+
+                &.bege {
+                    color: $bege;                
+                }
+                small{
+                    font-weight: 300;
+                    font-size: 14px;
+                    display: block;
+                }
+            }
+
+            .small {
+                font-weight: 300;
+                font-size: 14px;
+                color: $azul-2;
+
+                &.segunda-frase {
+                    color: $bege;              
+                }
+            }
+        }
+    }
+}

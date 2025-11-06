@@ -1,0 +1,96 @@
+#como-funciona{
+    background:url('../../assets/img/como-funciona.jpg');
+    background-size: contain;
+    @include mq(tablet,'min'){
+    padding: 50px;
+    height: 620px;
+    }
+    
+    position: relative;
+    display: flex;
+    align-content: center;
+    flex-wrap: wrap;
+    background-size: cover;
+    @include mq(tablet,max){
+        height: auto;
+        background-size: cover;
+        padding: 85px 15px;
+    }
+    .wave-up{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        svg{
+            height: 50px;
+            width: 100%;
+        }
+    }
+    .wave-down{
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        svg{
+            height: 100px;
+            width: 100%;
+            
+        }
+    }
+    .steps{
+        padding: 25px 50px;
+        display: flex;
+        width: 100%;
+
+        flex-wrap: nowrap;
+        flex-direction: row;
+        justify-content: space-evenly;
+        gap: 0;
+        @include mq(tablet,max){
+            flex-wrap: wrap;
+            padding: 10px;
+            gap: 10px;
+        }
+        .step{
+           position: relative; 
+           width: 50%;
+           @include mq(tablet,max){
+            width: 45%;
+            text-align: center;
+            gap: 10px;
+           }
+          .line{
+            position: absolute;
+            top: 50%;
+            // left: calc(100% - 20px);
+            z-index: 0;
+            @include mq(tablet,max){
+                display: none;
+            }
+
+          }
+            img{
+                height: 200px;
+                position: relative;
+                z-index: 1;
+
+                @include mq(tablet,max){
+                    height: 150px;
+                    width: auto;
+                }
+            }
+        }
+
+        span{
+            font-size: 15px;
+            font-weight: 600;
+            color: #000;
+        }
+    }
+
+    h2{
+        text-align: center;
+        padding-top: 50px;
+        width: 100%;
+    }
+}

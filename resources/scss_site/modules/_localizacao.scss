@@ -1,0 +1,33 @@
+.card-localizacao{
+    // background-color: rgb(255 239 244);
+
+    .modal-sub-title{
+        font-size: 12px;
+    }
+
+    h3{
+        font-size: 18px;
+    }
+
+    .btn-permitir{
+        text-decoration-line: underline;
+        color: rgb(96 165 250);
+        font-size: 12px;
+
+        i{
+            font-size: 10px;
+        }
+    }
+    p{
+        margin-bottom: 0;
+    }
+
+    .btn-salvar{
+        background-color: rgb(8 182 189);
+        border-radius: 10px;
+        border: none;
+        color: #fff;
+        padding: 10px 15px;
+    }
+    
+}

@@ -1,0 +1,282 @@
+header {
+
+    padding-top: 10px;
+    position: relative;
+    z-index: 10;
+    .logo{
+        img{
+            height: 55px;
+
+            @include mq("phone-wide", max) {
+                width: 80%;
+                max-height: 55px;
+            }
+        }
+    }
+    .linha-inf {
+
+        display: flex;
+        align-items: center;
+        background: $branco;
+        min-height: 100px;
+        box-shadow: rgba(0, 0, 0, 0.45) 0px 20px 20px -20px;
+
+
+        .input-custom {
+
+            position: relative;
+
+            .submit-lente {
+                position: absolute;
+                top: 6px;
+                left: 10px;
+                z-index: 10;
+                border: none;
+                background: transparent;
+                outline: none;
+            }
+
+
+            input {
+                width: 100%;
+                border: none;
+                border-radius: 30px;
+                padding: 5px;
+                background-color: $azul-3;
+                color: $preto;
+                outline: none;
+                padding-left: 30px;
+            }
+        }
+
+
+        #menu {
+
+
+            ul {
+                display: flex;
+                margin: 0;
+                padding: 0;
+                gap: 10px;
+                align-items: center;
+
+                li {
+                    list-style: none;
+
+                    a {
+                        font-family: "Inter", sans-serif;
+                        font-weight: 500;
+                        font-size: 14px;
+                        color: #455463;
+                        text-align: center;
+
+                        //display: inline-block;
+                        // padding: 5px 10px;
+                        border-radius: 4px;
+                        // gap: 10px;
+
+                        &:hover {
+                            border-bottom: 1px solid $azul-2;
+                            border-radius: 0;
+                        }
+                    }
+                }
+            }
+
+
+            @include mq ("tablet-wide", max) {
+
+                position: fixed;
+                right: -100%;
+                top: 0;
+                background-color: $branco;
+                padding-top: 50px;
+                z-index: 1000;
+
+                ul {
+                    
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 15px;
+
+                    li {
+                        a {
+                            margin: 5px 0;
+                            gap: 15px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .conta{
+            width: 40%;
+
+            a{
+                width: 50%;
+                display: block;
+            }
+
+            i{
+                font-size: 22px;
+                color: #455463;
+            }
+
+            .carrinho{
+                position: relative;
+                .balao{
+                    background-color: #FF0000;
+                    color: #fff;
+                    border-radius: 50px;
+                    width: 15px;
+                    height: 15px;
+                    position: absolute;
+                    font-size: 10px;
+                    text-align: center;
+                    top: -10px;
+                    right: -10px;
+                }
+            }
+        }
+
+        .minha-conta {
+            font-weight: 400;
+            font-size: 15px;
+            width: 60%;
+
+            @include mq("tablet-wide", max) {
+                position: relative;
+                // top: -58px;
+                // left: -35px;
+            }
+
+            .login{
+                color: #455463;
+                width: 100%;
+                font-size: 14px;
+                font-weight: 600;
+                background-color: #EDEDED;
+                border-radius: 10px;
+                padding: 10px;
+
+                i{
+                    font-size: 18px;
+                    padding-right: 10px;
+                }
+            }
+
+            .dropdown{
+                background-color: #EDEDED;
+                border-radius: 10px;
+                padding: 10px;
+                width: 100%;
+            }
+            .dropdown-toggle{
+                color: #455463;
+                width: 100%;
+                font-size: 14px;
+                font-weight: 600;
+                height: 100%;
+                display: block;
+
+                i{
+                    font-size: 18px;
+                    padding-right: 10px;
+                }
+            }
+            .dropdown-toggle::after {
+                font-family: "Font Awesome 5 Pro";
+                font-weight: 500;
+                content: "\f078";
+                border: none;
+                position: absolute;
+                right: 10px;
+                top: 13px;
+                color: #455463;
+                font-size: 10px;
+            }
+        }
+
+        .localizacao {
+
+            position: relative;
+
+            a {
+                font-weight: 700;
+                font-size: 12px;
+                color: $azul-2;
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                justify-content: center;
+            }
+
+            i {
+                color: $azul-2;
+                font-size: 12px;
+            }
+            .localizacao-atual{
+                
+                text-overflow: ellipsis;
+                display: block;
+                text-wrap: nowrap;
+                overflow: hidden;
+            
+
+            }
+        }
+
+        .card-localizacao {
+            border: 1px solid $azul-2;
+            border-radius: 3px;
+            background-color: $cinza-tabela;
+            padding: 10px;
+            width: 100%;
+            height: auto;
+
+            .txt-localizacao {
+                font-weight: 300;
+                font-size: 12px;
+            }
+        }
+
+        .busca{
+            display: flex;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            position: relative;
+            .form-select{
+                width: 40%;
+                font-size: 14px;
+                font-weight: 600;
+                padding: 12px;
+                border: none;
+            }
+            .form-control{
+                width: 50%;
+                font-size: 14px;
+                font-weight: 400;
+                color: #767676;
+                padding: 12px;
+                border: none;
+                position: relative;
+            }
+            .botao{
+                width: 10%;
+                border: none;
+                background-color: transparent;
+            }
+        }
+
+        .busca::before {
+            content: "";
+            position: absolute;
+            height: 60%;
+            width: 50%;
+            border-left: 1px solid #DBDBDB;
+            top: calc(50% - 30%);
+            left: 40%;
+        }
+    }
+}
